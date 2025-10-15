@@ -1,0 +1,57 @@
+/* Tailwind CSS directives - these are valid and required for Tailwind to work */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+/* Hide Next.js DevTools indicator completely */
+#__next-dev-overlay-error-toast,
+[data-nextjs-toast],
+[data-nextjs-dialog-overlay],
+.__next-dev-overlay,
+.__next-dev-overlay-error-toast,
+[id*="__next"],
+[class*="__next-dev"],
+[data-nextjs-devtools],
+[data-nextjs-devtools-root],
+nextjs-portal {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Hide any floating development indicators */
+div[style*="position: fixed"][style*="z-index"] {
+  display: none !important;
+}
+
+/* Specifically target the Next.js DevTools button */
+button[aria-label*="Next.js"],
+button[title*="Next.js"],
+div[role="button"][style*="position: fixed"] {
+  display: none !important;
+}
